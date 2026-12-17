@@ -47,7 +47,7 @@ Business continuity risks
 - Disaster recovery: Maintaining robust disaster recovery and backup systems on-premises is challenging and expensive.
 - Downtime risks: Power outages, hardware failures, and other issues can lead to costly downtime.
 
-These factors affect clients that manage [{{site.data.keyword.IBM}} Power](https://www.ibm.com/power) servers in on-premises data centers, and one solution is migrating to {{site.data.keyword.powerSys_notm}} on {{site.data.keyword.cloud_notm}}.
+These factors affect clients that manage [{{site.data.keyword.IBM}} Power](https://www.ibm.com/products/power) servers in on-premises data centers, and one solution is migrating to {{site.data.keyword.powerSys_notm}} on {{site.data.keyword.cloud_notm}}.
 
 ## Why {{site.data.keyword.powerSys_notm}} on {{site.data.keyword.cloud_notm}}?
 {: #why-powervs}
@@ -122,7 +122,7 @@ If you want to manage the migration, review the general process:
 1. Planning. When you migrate workloads to cloud, especially from older generation of Power Systems to newer generations, system configuration planning is important. For more information on migration planning, see [Planning a workload migration to IBM® Power® Virtual Server](https://www.ibm.com/docs/en/power-virtual-server?topic=strategies-planning-workload-migration-power-virtual-server) and [Hints and Tips](https://www.ibm.com/downloads/documents/us-en/10a99803f32fd7bd) for migration.
 1. Network setup. Choose the network setup for the migration. Direct Link is preferred, especially for large data size. For smaller data size, use VPN.
 1. Infrastructure setup. Provision the cloud infrastructure as the target of the workload migration.
-   * Use deployable architectures. {{site.data.keyword.cloud_notm}} deployable architecture is cloud automation for deploying a common architectural pattern that combines one or more cloud resources. It offers a modular, flexible foundation for businesses to build, deploy, and manage applications securely in the cloud. {{site.data.keyword.cloud_notm}} offers a few different flavors of [deployable architectures](https://cloud.ibm.com/docs/powervs-vpc?topic=powervs-vpc-automation-solution-overview) that provide an automated deployment method to create an isolated {{site.data.keyword.powerSys_notm}} workspace and connect it with {{site.data.keyword.cloud_notm}} services and public internet.
+   * Use deployable architectures. {{site.data.keyword.cloud_notm}} deployable architecture is cloud automation for deploying a common architectural pattern that combines one or more cloud resources. It offers a modular, flexible foundation for businesses to build, deploy, and manage applications securely in the cloud. {{site.data.keyword.cloud_notm}} offers a few different flavors of [deployable architectures](/docs/powervs-vpc?topic=powervs-vpc-automation-solution-overview) that provide an automated deployment method to create an isolated {{site.data.keyword.powerSys_notm}} workspace and connect it with {{site.data.keyword.cloud_notm}} services and public internet.
    * For clients in regulated industries, follow the [{{site.data.keyword.cloud_notm}} Framework for Financial Services best practices](/docs/framework-financial-services?topic=framework-financial-services-best-practices).
 1.  Workload migration. Your workload migration options depend on your OS, applications, and databases. Consider the various factors mentioned previously.
 1.  Workload resiliency. {{site.data.keyword.cloud_notm}} offers various services to enhance resiliency.
@@ -169,7 +169,7 @@ Review the AIX decision tree and the migration options in the following sections
 ### Backup and restore by using mksysb images
 {: #backup-mksysb}
 
-Migrating AIX workloads to {{site.data.keyword.powerSys_notm}} by using the mksysb method offers a reliable and efficient way to ensure data consistency and system integrity. This method uses the well-established [`mksysb` command](https://www.ibm.com/docs/fi/aix/7.1?topic=m-mksysb-command), which creates comprehensive backups of the entire system, including the operating system, configurations, and data. The process minimizes downtime and disruption, allowing businesses to achieve a smooth migration from on-premises to cloud infrastructure. The mksysb method is highly customizable. Organizations can tailor backups to specific needs and optimize the use of cloud resources.
+Migrating AIX workloads to {{site.data.keyword.powerSys_notm}} by using the mksysb method offers a reliable and efficient way to ensure data consistency and system integrity. This method uses the well-established [`mksysb` command](https://www.ibm.com/docs/en/aix/7.3.0?topic=m-mksysb-command), which creates comprehensive backups of the entire system, including the operating system, configurations, and data. The process minimizes downtime and disruption, allowing businesses to achieve a smooth migration from on-premises to cloud infrastructure. The mksysb method is highly customizable. Organizations can tailor backups to specific needs and optimize the use of cloud resources.
 
 Security and performance are also key benefits of migrating to {{site.data.keyword.powerSys_notm}} by using the mksysb method. Data encryption safeguards sensitive information both in transit and at rest, while isolated environments prevent unauthorized access. {{site.data.keyword.powerSys_notm}} uses {{site.data.keyword.IBM}} Power Systems' high-performance computing capabilities, helping ensure efficient operation of AIX workloads in the cloud. Enhanced networking features, including low-latency connections and high-speed data transfer, improve overall performance. Robust disaster recovery solutions and simplified management further ensure data protection, continuity, and ease of oversight, making this method a secure and effective choice for migrating AIX workloads to {{site.data.keyword.powerSys_notm}}.
 
@@ -331,12 +331,12 @@ Geographic mirroring can be utilized to migrate a host and operating system from
 {: #app-replication}
 
 Several applications that are commonly deployed on Power have built-in replication capabilities:
-* [Db2 HADR](https://www.ibm.com/docs/en/db2/11.5?topic=server-high-availability-disaster-recovery-hadr){: external}
-* [Oracle Dataguard](https://www.oracle.com/ie/database/data-guard/){: external}
+* [Db2 HADR](https://www.ibm.com/docs/en/db2/12.1.x?topic=server-high-availability-disaster-recovery-hadr){: external}
+* [Oracle Dataguard](https://www.oracle.com/europe/database/data-guard/){: external}
 * [SAP HANA on-premises to cloud](https://help.sap.com/docs/hana-cloud/sap-hana-cloud-migration-guide/migrate-sap-hana-on-premise-database-to-sap-hana-cloud){: external}
 
 Logical replication by using 3rd-party software
-   * [Assure MIMIX (from Precisely)](https://www.precisely.com/product/precisely-assure/assure-mimix){: external}: A high availability (HA) and disaster recovery (DR) solution for {{site.data.keyword.IBM}} i, but it’s also widely used to support migrations — especially when businesses want minimal or near-zero downtime.
+   * [Assure MIMIX (from Precisely)](https://www.precisely.com/product/precisely-assure/assure-mimix/){: external}: A high availability (HA) and disaster recovery (DR) solution for {{site.data.keyword.IBM}} i, but it’s also widely used to support migrations — especially when businesses want minimal or near-zero downtime.
    * [Rocket iCluster](https://www.rocketsoftware.com/products/rocket-icluster/resources){: external}: Logical replication software that runs on Power Systems running {{site.data.keyword.IBM}} i. iCluster uses journaling to provide high availability and disaster recovery for business applications and enables almost continuous access through real-time monitoring, notifying, and self-correcting replication.
    * [Robot HA](https://www.fortra.com/products/high-availability-software-ibm-i){: external}: A high availability and disaster recovery solution for IBM i that provides real-time data replication and failover capabilities, ensuring business continuity, and it plays a critical role in migration by enabling seamless cutovers to new systems with minimal downtime and data integrity preserved.
 
@@ -424,4 +424,4 @@ Migrating on-premises {{site.data.keyword.IBM}} Power workloads to {{site.data.k
  * [Migration strategies for AIX](/docs/power-iaas?topic=power-iaas-migration-aix){: external}
  * [Migration strategies for {{site.data.keyword.IBM}} i](/docs/power-iaas?topic=power-iaas-migration-strategies-power){: external}
  * [Additional migration strategies](/docs/power-iaas?topic=power-iaas-additional-migration-strategies-power){: external}
- * [IBM {{site.data.keyword.powerSys_notm}} Guide for IBM AIX and Linux](https://www.redbooks.ibm.com/redpieces/pdfs/sg248512.pdf){: external}
+ * [IBM {{site.data.keyword.powerSys_notm}} Guide for IBM AIX and Linux](https://www.redbooks.ibm.com/abstracts/sg248512.html){: external}
